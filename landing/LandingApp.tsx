@@ -293,8 +293,8 @@ export function LandingApp() {
               <span>WorkTools {release.version} · 100% Lokal · Gratis &amp; Open Source</span>
             </div>
 
-            <h1 className="text-[36px] sm:text-[54px] lg:text-[62px] font-bold tracking-[-0.03em] leading-[1.06] max-w-4xl mx-auto">
-              Olah PDF, Gambar &amp; AI.
+            <h1 className="text-[36px] sm:text-[54px] lg:text-[62px] font-bold tracking-[-0.03em] leading-[1.06] max-w-5xl mx-auto">
+              Olah PDF &amp; Gambar dengan AI.
               <br />
               <span className="bg-gradient-to-r from-[#4CC9F0] via-[#4895EF] to-[#F59E0B] bg-clip-text text-transparent">
                 Tanpa Unggah ke Server.
