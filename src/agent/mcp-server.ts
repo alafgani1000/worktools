@@ -254,7 +254,7 @@ async function dispatchRequest(req: JsonRpcRequest): Promise<void> {
       },
       serverInfo: {
         name: 'tenggoo-toolkit',
-        version: '1.1.1',
+        version: '1.1.2',
       },
     });
     return;

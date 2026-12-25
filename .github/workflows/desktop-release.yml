@@ -41,6 +41,7 @@ jobs:
           releaseBody: |
             ### WorkTools Desktop ${{ github.ref_name }} (Windows x64)
 
+            - **Navigasi Sidebar Persisten & Top Bar Ringkas (`v1.1.2`):** Sidebar kiri kini selalu tampil dan dapat diciutkan (*collapse*) di seluruh halaman tanpa tata letak melompat, dipadukan dengan top bar Spotlight Search (`Ctrl K`) dan akses cepat **AI Chat** serta **Pipeline**.
             - **Hardening Keamanan (`v1.1.1`):** Upgrade `pdfjs-dist` ke `6.5.438` (tutup CVE `GHSA-hq66-cqwq-w95j`) + loader terpusat `loadPdfDocumentSafe`, proteksi CRLF/Header Injection & allowlist port AI lokal pada Rust loopback bridge beserta *cleanup* child process saat exit, sandbox kanonik MCP/CLI + batas ukuran input, validasi impor `.pipeline.json` & Ghostscript WASM, serta header HSTS/CSP & GitHub Actions SHA pinning.
             - **AI Agent & Chat Studio:** Function calling lengkap (38 tool + `tenggoo_pipeline_run`), engine intent offline multi-langkah (`src/utils/aiIntentParser.ts`), log eksekusi per langkah, pratinjau teks/JSON inline, & *handoff* langsung ke Pipeline Studio.
             - **Visual Pipeline Studio:** AI Pipeline Builder (susun blok otomatis dari bahasa alami), 6 preset cepat, toggle *Aktif/Dilewati*, duplikat/reset langkah, deteksi kompatibilitas I/O, pratinjau multi-file, & ekspor CLI `--step`/`--steps` + MCP.

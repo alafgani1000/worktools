@@ -814,7 +814,7 @@ test('Integration: MCP Server (bin/tenggoo-mcp.mjs) JSON-RPC 2.0 protocol, 39 to
     // 1. initialize
     const initRes = byId.get(1)?.result as { serverInfo?: { name: string; version: string } };
     assert.equal(initRes?.serverInfo?.name, 'tenggoo-toolkit');
-    assert.equal(initRes?.serverInfo?.version, '1.1.1');
+    assert.equal(initRes?.serverInfo?.version, '1.1.2');
 
     // 2. ping
     assert.deepEqual(byId.get(2)?.result, {});

@@ -954,7 +954,6 @@ function App() {
   };
 
   const isCurrentToolFavorited = activeTool ? favoriteIds.includes(activeTool.id) : false;
-  const isHubView = activeView.kind === 'hub';
   const isGuideActive = activeView.kind === 'guide';
   const isPrivacyActive = activeView.kind === 'privacy';
   const isFaqActive = activeView.kind === 'faq';
@@ -966,8 +965,8 @@ function App() {
     <div className="min-h-screen flex flex-col bg-[#F5F5F7] font-sans text-[#1D1D1F] selection:bg-[#0071E3] selection:text-white">
       {/* Apple Global Frosted Top Bar */}
       <header className="w-full sticky top-0 z-30 bg-[#FBFBFD]/80 backdrop-blur-xl border-b border-black/[0.06]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 shrink-0">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
@@ -975,6 +974,15 @@ function App() {
               aria-label="Buka Menu"
             >
               <Menu size={17} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setSidebarCollapsed((prev) => !prev)}
+              className="hidden lg:inline-flex p-1.5 rounded-lg text-[#1D1D1F]/70 hover:text-[#1D1D1F] hover:bg-black/[0.05] transition-colors"
+              aria-label={sidebarCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'}
+              title={sidebarCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'}
+            >
+              {sidebarCollapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
             </button>
             <button
               type="button"
@@ -997,47 +1005,46 @@ function App() {
             </button>
           </div>
 
-          {/* Quiet Center Navigation */}
-          <nav aria-label="Navigasi Utama" className="hidden md:flex items-center gap-6">
-            {(
-              [
-                { id: 'all', label: 'Semua' },
-                { id: 'pdf', label: 'PDF' },
-                { id: 'image', label: 'Gambar' },
-                { id: 'data', label: 'Teks & Data' },
-                { id: 'utility', label: 'Arsip' },
-              ] as const
-            ).map((item) => {
-              const active =
-                (activeView.kind === 'hub' && hubCategory === item.id) ||
-                (item.id !== 'all' && activeTool?.category === item.id);
-              return (
-                <button
-                  key={`apple-nav-${item.id}`}
-                  type="button"
-                  onClick={() => openCategoryHub(item.id)}
-                  className={`text-[12px] tracking-[-0.01em] transition-colors ${
-                    active
-                      ? 'text-[#1D1D1F] font-medium'
-                      : 'text-[#1D1D1F]/70 hover:text-[#1D1D1F] font-normal'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+          {/* Center Spotlight Search Trigger */}
+          <button
+            type="button"
+            onClick={() => setIsPaletteOpen(true)}
+            aria-label="Cari fitur cepat (Ctrl+K)"
+            className="hidden md:flex items-center justify-between w-full max-w-md px-3.5 py-1.5 rounded-full bg-black/[0.04] hover:bg-black/[0.07] border border-black/[0.06] text-[12px] text-[#6E6E73] transition-colors"
+          >
+            <span className="inline-flex items-center gap-2 truncate">
+              <Search size={13} className="shrink-0 text-[#86868B]" />
+              <span className="truncate">Cari 39 fitur PDF, gambar, AI...</span>
+            </span>
+            <kbd className="ml-3 shrink-0 px-1.5 py-0.5 rounded bg-white/80 border border-black/[0.08] text-[10px] font-medium text-[#6E6E73]">
+              Ctrl K
+            </kbd>
+          </button>
+
+          {/* Right Quick Actions */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsPaletteOpen(true)}
+              aria-label="Cari fitur"
+              title="Cari fitur cepat (Ctrl+K)"
+              className="md:hidden p-1.5 rounded-full text-[#1D1D1F]/75 hover:text-[#1D1D1F] hover:bg-black/[0.05] transition-colors"
+            >
+              <Search size={15} />
+            </button>
 
             {chatAgentTool && (
               <button
                 type="button"
                 onClick={() => selectTool(chatAgentTool)}
-                className={`text-[12px] tracking-[-0.01em] transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-medium transition-colors ${
                   activeTool?.id === chatAgentTool.id
-                    ? 'text-[#0071E3] font-medium'
-                    : 'text-[#1D1D1F]/70 hover:text-[#1D1D1F] font-normal'
+                    ? 'bg-[#0071E3] text-white shadow-2xs'
+                    : 'text-[#1D1D1F]/80 hover:text-[#1D1D1F] hover:bg-black/[0.05]'
                 }`}
               >
-                AI Chat
+                <Sparkles size={13} />
+                <span className="hidden sm:inline">AI Chat</span>
               </button>
             )}
 
@@ -1045,40 +1052,16 @@ function App() {
               <button
                 type="button"
                 onClick={() => selectTool(pipelineTool)}
-                className={`text-[12px] tracking-[-0.01em] transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-medium transition-colors ${
                   activeTool?.id === pipelineTool.id
-                    ? 'text-[#0071E3] font-medium'
-                    : 'text-[#1D1D1F]/70 hover:text-[#1D1D1F] font-normal'
+                    ? 'bg-[#0071E3] text-white shadow-2xs'
+                    : 'text-[#1D1D1F]/80 hover:text-[#1D1D1F] hover:bg-black/[0.05]'
                 }`}
               >
-                Pipeline
+                <Bot size={13} />
+                <span className="hidden sm:inline">Pipeline</span>
               </button>
             )}
-
-            <button
-              type="button"
-              onClick={() => openGuide('app')}
-              className={`text-[12px] tracking-[-0.01em] transition-colors ${
-                isGuideActive
-                  ? 'text-[#0071E3] font-medium'
-                  : 'text-[#1D1D1F]/70 hover:text-[#1D1D1F] font-normal'
-              }`}
-            >
-              Panduan
-            </button>
-          </nav>
-
-          {/* Right Subtle Actions */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setIsPaletteOpen(true)}
-              aria-label="Cari fitur"
-              title="Cari fitur cepat (Ctrl+K)"
-              className="p-1.5 rounded-full text-[#1D1D1F]/75 hover:text-[#1D1D1F] hover:bg-black/[0.05] transition-colors"
-            >
-              <Search size={15} />
-            </button>
 
             <a
               href="https://github.com/alafgani1000/worktools"
@@ -1112,18 +1095,16 @@ function App() {
         </div>
       )}
 
-      {/* App Shell: macOS Finder Sidebar (in tool/info views) + Main Workspace */}
+      {/* App Shell: Persistent macOS Finder Sidebar + Main Workspace */}
       <div className="flex-1 w-full max-w-[1600px] mx-auto flex">
-        {/* Desktop Collapsible Sidebar (hidden on clean Home Hub) */}
-        {!isHubView && (
-          <aside
-            className={`hidden lg:block shrink-0 border-r border-black/[0.06] bg-[#F5F5F7]/90 backdrop-blur-xl sticky top-12 h-[calc(100vh-48px)] transition-all duration-200 ${
-              sidebarCollapsed ? 'w-16' : 'w-72'
-            }`}
-          >
-            {renderSidebarInner(sidebarCollapsed)}
-          </aside>
-        )}
+        {/* Desktop Persistent Collapsible Sidebar */}
+        <aside
+          className={`hidden lg:block shrink-0 border-r border-black/[0.06] bg-[#F5F5F7]/90 backdrop-blur-xl sticky top-12 h-[calc(100vh-48px)] transition-all duration-200 ${
+            sidebarCollapsed ? 'w-16' : 'w-72'
+          }`}
+        >
+          {renderSidebarInner(sidebarCollapsed)}
+        </aside>
 
         {/* Main Workspace Content */}
         <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col">
